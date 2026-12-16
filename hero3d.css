@@ -1,0 +1,246 @@
+/* ============================================================
+   VERLIRA — hero 3D panel
+   Dark imaging viewport on a light clinical page.
+   Scoped under .vlr3d so it cannot leak into the site's styles.
+   ============================================================ */
+
+.vlr3d {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  min-height: 340px;
+  max-height: 560px;
+  border-radius: 18px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 8%, #0a2a2c 0%, #041e1e 42%, #03110f 100%);
+  border: 1px solid rgba(11, 110, 110, .28);
+  box-shadow:
+    0 1px 2px rgba(4, 30, 30, .18),
+    0 18px 44px -18px rgba(4, 30, 30, .5);
+  isolation: isolate;
+}
+
+/* faint clinical grid, sits under the canvas */
+.vlr3d::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(120, 220, 210, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 220, 210, .045) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(90% 80% at 50% 55%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(90% 80% at 50% 55%, #000 35%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* corner ticks — the "viewport" read */
+.vlr3d::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(140, 230, 220, .1);
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.vlr3d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  z-index: 1;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.vlr3d canvas:active { cursor: grabbing; }
+
+/* ---------------- floating labels ---------------- */
+.vlr3d-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 999px;
+  background: rgba(4, 24, 24, .72);
+  border: 1px solid rgba(150, 235, 225, .22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #d7f5f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .012em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: opacity .28s ease;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.vlr3d-label::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #7fe3d4;
+  box-shadow: 0 0 0 3px rgba(127, 227, 212, .16);
+  flex: 0 0 auto;
+}
+
+.vlr3d-label.is-urgent {
+  border-color: rgba(255, 180, 58, .38);
+  color: #ffe6bd;
+}
+
+.vlr3d-label.is-urgent::before {
+  background: #ffb43a;
+  box-shadow: 0 0 0 3px rgba(255, 180, 58, .18);
+}
+
+
+/* ---------------- layer pills (deep-linkable) ---------------- */
+.vlr3d-layers {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: calc(100% - 28px);
+}
+
+.vlr3d-layer {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(150, 235, 225, .22);
+  background: rgba(4, 24, 24, .62);
+  color: #bfe9e3;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding: 7px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.vlr3d-layer:hover {
+  border-color: rgba(150, 235, 225, .45);
+  color: #eafffb;
+}
+
+.vlr3d-layer:focus-visible {
+  outline: 2px solid rgba(127, 227, 212, .7);
+  outline-offset: 2px;
+}
+
+.vlr3d-layer.is-active {
+  background: rgba(127, 227, 212, .18);
+  border-color: rgba(127, 227, 212, .6);
+  color: #f2fffd;
+}
+
+/* ---------------- active-layer caption ---------------- */
+.vlr3d-caption {
+  position: absolute;
+  left: 16px;
+  top: 54px;
+  z-index: 5;
+  max-width: min(74%, 400px);
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #d3f2ec;
+  text-shadow: 0 1px 10px rgba(3, 17, 15, .9);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;
+}
+
+.vlr3d-caption.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------- HUD caption ---------------- */
+.vlr3d-hud {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: rgba(190, 235, 228, .62);
+  pointer-events: none;
+}
+
+.vlr3d-hud b {
+  font-weight: 500;
+  color: rgba(215, 245, 240, .92);
+}
+
+.vlr3d-hud .dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #2eaf7d;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+/* ---------------- graceful degradation ---------------- */
+.vlr3d--fallback canvas { display: none; }
+
+.vlr3d--fallback {
+  background:
+    radial-gradient(90% 70% at 50% 40%, rgba(30, 120, 120, .34) 0%, rgba(4, 30, 30, .96) 62%, #03110f 100%);
+}
+
+.vlr3d--fallback .vlr3d-label { display: none; }
+
+.vlr3d--off { opacity: 1; }
+
+@media (max-width: 720px) {
+  .vlr3d {
+    aspect-ratio: 4 / 3;
+    min-height: 300px;
+    border-radius: 14px;
+  }
+  .vlr3d-label { font-size: 10.5px; padding: 4px 9px 4px 7px; }
+  .vlr3d-hud { font-size: 9px; bottom: 10px; left: 12px; right: 12px; }
+  .vlr3d-layers { top: 10px; right: 10px; gap: 5px; }
+  .vlr3d-layer { font-size: 9px; padding: 6px 8px; }
+  .vlr3d-caption { left: 12px; top: 46px; font-size: 10.5px; max-width: 82%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vlr3d-label { transition: none; }
+}

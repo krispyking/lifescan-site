@@ -162,6 +162,7 @@ footer{background:#041E1E;color:rgba(255,255,255,.65);padding:52px 24px 32px}
   .step-num{top:0;left:0}
 }
 </style>
+<link rel="stylesheet" href="/hero3d.css" />
 </head>
 <body>
 
@@ -198,6 +199,18 @@ footer{background:#041E1E;color:rgba(255,255,255,.65);padding:52px 24px 32px}
   <div class="hero-ctas">
     <a href="#register" class="btn-p">Join the Early Access Programme</a>
     <a href="#solution" class="btn-s">How It Works</a>
+  </div>
+  <div class="vlr3d" data-hero3d aria-hidden="true">
+    <canvas></canvas>
+    <div class="vlr3d-layers" data-layers></div>
+    <span class="vlr3d-label" data-anchor="-1.78,0.38,0" data-layer="queue">Routine studies</span>
+    <span class="vlr3d-label is-urgent" data-anchor="1.15,2.95,0" data-layer="flagged">Flagged urgent</span>
+    <span class="vlr3d-label" data-anchor="0.62,-2.15,1.15" data-layer="decision">Radiologist decides</span>
+    <p class="vlr3d-caption" data-caption></p>
+    <div class="vlr3d-hud">
+      <span><span class="dot"></span><b>Queue</b> · assisted read</span>
+      <span>Drag to orbit</span>
+    </div>
   </div>
   <p class="hero-sub">BUILT FOR HONG KONG · SINGAPORE · AUSTRALIA · SE ASIA</p>
 </section>
@@ -329,7 +342,7 @@ footer{background:#041E1E;color:rgba(255,255,255,.65);padding:52px 24px 32px}
       <div class="who-card">
         <span class="who-tag">Clinical</span>
         <h3>Radiology Departments</h3>
-        <p>A peer-reviewed, independent second opinion on your AI tools. LifeScan validates AI performance against your patient population — so your radiologists can trust what the AI surfaces, and confidently override when needed.</p>
+        <p>An independent second opinion on your AI tools. LifeScan validates AI performance against your patient population — so your radiologists can trust what the AI surfaces, and confidently override when needed.</p>
       </div>
       <div class="who-card">
         <span class="who-tag">Technology</span>
@@ -349,7 +362,7 @@ footer{background:#041E1E;color:rgba(255,255,255,.65);padding:52px 24px 32px}
     <div class="apac-grid">
       <div class="apac-card">
         <h4>Local Regulatory Expertise</h4>
-        <p>We understand HKHA, MHRA (UK), TGA (Australia), CE marking (Europe), and FDA pathways — and how they intersect with Hong Kong and APAC regional frameworks.</p>
+        <p>We understand HKHA, TGA (Australia), CE marking (Europe), and FDA pathways — and how they intersect with Hong Kong and APAC regional frameworks.</p>
       </div>
       <div class="apac-card">
         <h4>Regional Imaging Standards</h4>
@@ -371,12 +384,12 @@ footer{background:#041E1E;color:rgba(255,255,255,.65);padding:52px 24px 32px}
 <div class="stats">
   <div class="stats-i">
     <div>
-      <div class="stat-n">~30%</div>
-      <div class="stat-l">of radiology AI underperforms outside training population</div>
+      <div class="stat-n">Local</div>
+      <div class="stat-l">AI tools can perform differently on your own patient population</div>
     </div>
     <div>
-      <div class="stat-n">4–8 wk</div>
-      <div class="stat-l">typical LifeScan validation study timeline</div>
+      <div class="stat-n">Agreed</div>
+      <div class="stat-l">validation timeline set with each partner site</div>
     </div>
     <div>
       <div class="stat-n">APAC</div>
@@ -395,7 +408,7 @@ footer{background:#041E1E;color:rgba(255,255,255,.65);padding:52px 24px 32px}
     <div class="form-wrap" id="formWrap">
       <div class="form-hd">
         <h2>Join the Early Access Programme</h2>
-        <p>We're working with a small group of APAC hospitals and radiology departments. Register to be part of the first validation cohort.</p>
+        <p>We're opening early access registrations for APAC hospitals and radiology departments. Register your interest and we'll be in touch.</p>
       </div>
       <form id="regForm">
         <div class="f-row">
@@ -446,7 +459,7 @@ footer{background:#041E1E;color:rgba(255,255,255,.65);padding:52px 24px 32px}
         <button class="submit-btn" id="submitBtn" type="submit">Register Interest →</button>
         <div class="spinner" id="spinner"><div class="spin"></div> Submitting…</div>
         <div class="f-err" id="formErr"></div>
-        <p class="f-privacy">We will not share your details. This is an early access registration, not a commercial commitment.</p>
+        <p class="f-privacy">We will not share your details. This is an early access registration, not a commercial commitment. Read our <a href="/privacy">privacy notice</a>.</p>
       </form>
       <div class="f-success" id="formSuccess">
         <div class="check">
@@ -524,5 +537,8 @@ form.addEventListener('submit', async (e) => {
 });
 </script>
 
+<script src="/vendor/three.min.js"></script>
+<script src="/vendor/OrbitControls.js"></script>
+<script src="/hero3d.js"></script>
 </body>
 </html>
