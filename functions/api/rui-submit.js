@@ -4,7 +4,7 @@
 
 const HUBSPOT_API   = 'https://api.hubapi.com';
 const SLACK_CHANNEL = 'C0AS2HDNSJC'; // #proj-lifescan
-const FROM_ADDRESS  = 'LifeScan <chris@lifescan.krispyking.com>';
+const FROM_ADDRESS  = 'VERLIRA <chris@lifescan.krispyking.com>';
 const REPLY_TO      = ['lifescanai@gmail.com'];
 const RESEND_API    = 'https://api.resend.com/emails';
 
@@ -27,11 +27,11 @@ const QUESTIONS = {
   q3_3: 'Would having independent, regulatory-grade validation change your confidence in deploying AI tools?',
   q4_1: 'What is the typical budget cycle for new clinical software in your department?',
   q4_2: 'Is procurement driven from the radiology department, IT, or hospital administration?',
-  q4_3: 'What would make LifeScan AI easy — or hard — to bring to your procurement team?',
+  q4_3: 'What would make VERLIRA easy — or hard — to bring to your procurement team?',
   q5_1: 'How does the HKHA regulatory environment affect your decisions around AI adoption?',
   q5_2: 'Are there APAC-specific patient population differences that concern you when evaluating AI tools trained on Western datasets?',
   q5_3: 'Which other hospitals or departments in HK / APAC are you aware of that are actively deploying radiology AI?',
-  q6_1: "What's missing from the LifeScan AI concept as you understand it?",
+  q6_1: "What's missing from the VERLIRA concept as you understand it?",
   q6_2: 'What would make this a must-have vs a nice-to-have for your department?',
   q6_3: 'Who else should we be talking to?',
 };
@@ -47,7 +47,7 @@ const SECTIONS = [
 
 function buildNoteBody(p) {
   const lines = [
-    `LifeScan AI — Discovery Interview`,
+    `VERLIRA — Discovery Interview`,
     `Respondent: ${p.full_name || '—'} | ${p.job_title || '—'} | ${p.organisation || '—'}`,
     `Email: ${p.email}`,
     `Submitted: ${new Date().toUTCString()}`,
@@ -172,14 +172,14 @@ async function sendConfirmation(resendKey, { email, full_name }) {
   const firstname = (full_name || '').split(' ')[0] || 'there';
   const html = `<!DOCTYPE html><html><body style="font-family:Georgia,serif;color:#1C2B36;background:#F8FAFB;margin:0;padding:0">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="background:#0B6E6E;padding:24px">
-<span style="color:#fff;font-weight:700;font-size:20px;font-family:Arial,sans-serif">LifeScan AI</span></td></tr>
+<span style="color:#fff;font-weight:700;font-size:20px;font-family:Arial,sans-serif">VERLIRA</span></td></tr>
 <tr><td align="center"><table width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff;border:1px solid #E4ECF3;border-top:none;border-radius:0 0 12px 12px">
 <tr><td style="padding:36px 40px;font-size:16px;line-height:1.75">
 <p>Hi ${firstname},</p>
 <p>Thank you for taking the time to share your thoughts. Chris will read your answers personally and follow up within 24 hours.</p>
 <p>If you'd like to add anything or have questions in the meantime, just reply to this email.</p>
 <p style="margin-top:32px;padding-top:24px;border-top:1px solid #E4ECF3;font-size:14px;color:#5A6B7A">
-Chris Ransford<br>Founder, LifeScan AI · <a href="https://lifescan.krispyking.com" style="color:#0B6E6E">lifescan.krispyking.com</a>
+Chris Ransford<br>Founder, VERLIRA · <a href="https://lifescan.krispyking.com" style="color:#0B6E6E">lifescan.krispyking.com</a>
 </p></td></tr></table></td></tr></table></body></html>`;
 
   const resp = await fetch(RESEND_API, {

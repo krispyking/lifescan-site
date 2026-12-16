@@ -8,7 +8,7 @@ const WORKSPACE_ID   = '32028547-eaa7-8126-a69a-ed9edd706788';
 const HUBSPOT_API    = 'https://api.hubapi.com';
 const RESEND_API     = 'https://api.resend.com/emails';
 const SLACK_CHANNEL  = 'C0AS2HDNSJC'; // #proj-lifescan
-const FROM_ADDRESS   = 'LifeScan <chris@lifescan.krispyking.com>';
+const FROM_ADDRESS   = 'VERLIRA <chris@lifescan.krispyking.com>';
 const REPLY_TO       = ['lifescanai@gmail.com'];
 
 const COUNTRIES = [
@@ -29,7 +29,7 @@ function emailWrap(bodyHtml) {
   <tr><td align="center" style="padding:28px 24px">
     <table cellpadding="0" cellspacing="0" border="0">
       <tr><td align="center">
-        <span style="color:#fff;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">LifeScan AI</span>
+        <span style="color:#fff;font-family:Arial,Helvetica,sans-serif;font-weight:700;font-size:22px;letter-spacing:-0.02em">VERLIRA</span>
       </td></tr>
       <tr><td align="center" style="padding-top:6px">
         <span style="color:rgba(255,255,255,0.65);font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Know your AI works</span>
@@ -54,9 +54,9 @@ function emailWrap(bodyHtml) {
   <tr><td align="center" style="padding:24px 16px">
     <table cellpadding="0" cellspacing="0" border="0" style="max-width:560px">
       <tr><td align="center" style="color:#8A9BB0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.8">
-        <span>LifeScan AI &nbsp;·&nbsp; <a href="https://lifescan.krispyking.com" style="color:#0B6E6E;text-decoration:none">lifescan.krispyking.com</a></span><br>
+        <span>VERLIRA &nbsp;·&nbsp; <a href="https://lifescan.krispyking.com" style="color:#0B6E6E;text-decoration:none">lifescan.krispyking.com</a></span><br>
         <span>You're receiving this because you registered at lifescan.krispyking.com.</span><br>
-        <a href="mailto:lifescanai@gmail.com?subject=Unsubscribe&body=Please remove me from LifeScan AI emails." style="color:#0B6E6E">Unsubscribe</a>
+        <a href="mailto:lifescanai@gmail.com?subject=Unsubscribe&body=Please remove me from VERLIRA emails." style="color:#0B6E6E">Unsubscribe</a>
       </td></tr>
     </table>
   </td></tr>
@@ -68,15 +68,15 @@ function emailWrap(bodyHtml) {
 function sig() {
   return `<p style="margin:32px 0 0;padding-top:24px;border-top:1px solid #E4ECF3;font-size:15px">
     Chris Ransford<br>
-    <span style="color:#5A6B7A;font-size:14px">Founder, LifeScan AI &nbsp;·&nbsp; <a href="https://lifescan.krispyking.com" style="color:#0B6E6E;text-decoration:none">lifescan.krispyking.com</a></span>
+    <span style="color:#5A6B7A;font-size:14px">Founder, VERLIRA &nbsp;·&nbsp; <a href="https://lifescan.krispyking.com" style="color:#0B6E6E;text-decoration:none">lifescan.krispyking.com</a></span>
   </p>`;
 }
 
 function email1Html(firstname) {
   return emailWrap(`
     <p style="margin:0 0 18px">Hi ${firstname},</p>
-    <p style="margin:0 0 18px">Thanks for registering with LifeScan — you're among the first radiologists and imaging leads in APAC to hear about what we're building.</p>
-    <p style="margin:0 0 18px">Here's the short version: LifeScan is a vendor-neutral AI validation layer for radiology departments. We don't replace your diagnostic AI tools — we verify that they're actually performing in your environment, on your patient population, at your standards.</p>
+    <p style="margin:0 0 18px">Thanks for registering with VERLIRA — you're among the first radiologists and imaging leads in APAC to hear about what we're building.</p>
+    <p style="margin:0 0 18px">Here's the short version: VERLIRA is a vendor-neutral AI validation layer for radiology departments. We don't replace your diagnostic AI tools — we verify that they're actually performing in your environment, on your patient population, at your standards.</p>
     <p style="margin:0 0 18px">Most hospitals deploying AI imaging tools have no independent way to know if they're working. We fix that.</p>
     <p style="margin:0 0 0">Over the next week, I'll share a bit more about the problem we're solving and how we're thinking about the pilot programme. In the meantime — if you have questions or want to talk sooner, just reply to this email.</p>
     ${sig()}

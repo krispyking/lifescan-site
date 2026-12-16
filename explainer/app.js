@@ -14,7 +14,7 @@
   // ---------------------------------------------------------------- brand
   // The one place the brand name is defined for this site. Every
   // [data-brand] element and the page title read it.
-  var BRAND_NAME = "LifeScan AI";
+  var BRAND_NAME = "VERLIRA";
   var nodesBrand = document.querySelectorAll("[data-brand]");
   for (var bi = 0; bi < nodesBrand.length; bi++) nodesBrand[bi].textContent = BRAND_NAME;
   document.title = "The Study Journey — " + BRAND_NAME;
