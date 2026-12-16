@@ -33,9 +33,7 @@
   function applyBrand() {
     var nodes = document.querySelectorAll("[data-brand]");
     for (var i = 0; i < nodes.length; i++) nodes[i].textContent = BRAND_NAME;
-    document.title = BRAND_NAME + " — 3D hero preview";
-    var meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", "Preview of the " + BRAND_NAME + " hero 3D module, in context of the existing hero copy.");
+    // LifeScan site: page title and meta description stay as written in index.html.
   }
   applyBrand();
 
