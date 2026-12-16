@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>3D hero preview</title>
+<meta name="description" content="" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="hero3d.css" />
+
+<style>
+  :root {
+    --teal: #0B6E6E;
+    --teal-dk: #084F4F;
+    --signal: #1A73C8;
+    --bg: #F8FAFB;
+    --white: #FFFFFF;
+    --text: #1C2B36;
+    --muted: #5A6B7A;
+    --line: #E4ECF3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* --- demo chrome that mimics the live site --- */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px; border-bottom: 1px solid var(--line);
+    background: rgba(255,255,255,.82); backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 20;
+  }
+  .nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; }
+  .nav .mark {
+    width: 26px; height: 26px; border-radius: 6px;
+    background: linear-gradient(150deg, var(--teal), #0f8a86);
+    display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 700;
+  }
+  .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+  .nav a:hover { color: var(--teal); }
+  .nav .cta {
+    background: var(--teal); color: #fff; padding: 9px 16px; border-radius: 7px;
+    font-size: 13px; font-weight: 500; text-decoration: none;
+  }
+
+  .hero {
+    display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 56px;
+    align-items: center; max-width: 1240px; margin: 0 auto;
+    padding: 64px 40px 40px;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--teal); font-weight: 600; margin-bottom: 22px;
+  }
+  .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--teal); }
+  h1 {
+    font-size: clamp(30px, 3.9vw, 50px); line-height: 1.06; letter-spacing: -.028em;
+    font-weight: 600; margin: 0 0 20px;
+  }
+  .lede { font-size: 16.5px; line-height: 1.65; color: var(--muted); margin: 0 0 30px; max-width: 52ch; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px;
+    border-radius: 8px; font-size: 14px; font-weight: 500; text-decoration: none; border: 1px solid transparent;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: #fff; }
+  .strip {
+    grid-column: 1 / -1; margin-top: 8px; padding-top: 26px; border-top: 1px solid var(--line);
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 10px;
+    letter-spacing: .16em; color: #8A9BB0; text-transform: uppercase;
+  }
+
+  .note {
+    max-width: 1240px; margin: 0 auto 60px; padding: 0 40px;
+    font-size: 12.5px; color: #8A9BB0; line-height: 1.6;
+  }
+  .site-foot {
+    max-width: 1240px; margin: 0 auto; padding: 0 40px 40px;
+    font-size: 12.5px; color: #8A9BB0; line-height: 1.6;
+  }
+  .site-foot p { margin: 0; }
+  .note code {
+    font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
+    background: #EEF3F7; padding: 1px 5px; border-radius: 4px; color: var(--text);
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; gap: 34px; padding: 40px 22px 28px; }
+    .nav { padding: 14px 22px; }
+    .nav ul { display: none; }
+    .note { padding: 0 22px; }
+    .site-foot { padding: 0 22px 34px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="brand"><span class="mark">LS</span> <span data-brand></span></div>
+  <ul>
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#solution">How It Works</a></li>
+    <li><a href="#who">Who It's For</a></li>
+  </ul>
+  <a class="cta" href="#register">Early Access</a>
+</nav>
+
+<section class="hero">
+
+  <div>
+    <div class="eyebrow">Now accepting APAC early access registrations</div>
+    <h1>AI Radiology Tools Are Only as Good as Their Validation</h1>
+    <p class="lede"><span data-brand></span> is the independent validation layer that gives hospitals confidence before deploying AI diagnostic tools in clinical settings.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#register">Join the Early Access Programme</a>
+      <a class="btn btn-ghost" href="#solution">How It Works</a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       THE 3D MODULE — this block is the whole integration surface.
+       ============================================================ -->
+  <div class="ls3d" data-hero3d aria-hidden="true">
+    <canvas></canvas>
+
+    <div class="ls3d-layers" data-layers></div>
+
+    <span class="ls3d-label" data-anchor="-1.78,0.38,0" data-layer="queue">Routine studies</span>
+    <span class="ls3d-label is-urgent" data-anchor="1.15,2.95,0" data-layer="flagged">Flagged urgent</span>
+    <span class="ls3d-label" data-anchor="0.62,-2.15,1.15" data-layer="decision">Radiologist decides</span>
+
+    <p class="ls3d-caption" data-caption></p>
+
+    <div class="ls3d-hud">
+      <span><span class="dot"></span><b>Queue</b> · assisted read</span>
+      <span>Drag to orbit</span>
+    </div>
+  </div>
+  <!-- ============================================================ -->
+
+  <div class="strip">Built for Hong Kong · Singapore · Australia · SE Asia</div>
+</section>
+
+<p class="note">
+  Preview of the hero module. The panel is self-contained (<code>hero3d.js</code>,
+  <code>hero3d.css</code>, <code>vendor/</code>) and does not touch the rest of the page.
+  Drag it to orbit; it pauses when scrolled out of view and renders a single static frame
+  under <code>prefers-reduced-motion</code>. Layers are deep-linkable — try
+  <code>?layer=flagged</code>, <code>?layer=decision</code>, or press <code>Esc</code> to clear.
+  Integration steps are in <code>README.md</code>.
+</p>
+
+<footer class="site-foot">
+  <p><span data-brand></span> is a working title. This project is not affiliated with, endorsed by, or connected to LifeScan Enterprises LLC or its OneTouch brand. The permanent brand is pending.</p>
+</footer>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="hero3d.js"></script>
+</body>
+</html>
