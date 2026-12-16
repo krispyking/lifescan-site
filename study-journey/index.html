@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Study Journey</title>
+<meta name="description" content="An interactive 3D model of one imaging workflow, read six ways: the queue, the read, the evidence, the economics, the platform." />
+<meta name="theme-color" content="#070E12" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="stage">
+  <canvas id="scene" aria-label="Interactive 3D model of an imaging study queue"></canvas>
+  <div class="hotspots" id="hotspots"></div>
+</div>
+
+<div class="ui">
+
+  <header class="masthead">
+    <div class="brand">
+      <div class="brand-mark">V</div>
+      <div class="brand-text">
+        <h1>The Study Journey</h1>
+        <p>One volume, six lenses <span class="attr">· <span data-brand></span></span></p>
+      </div>
+    </div>
+
+    <div class="labelmode" id="labelmode" aria-label="Label mode">
+      <span>Reads as</span>
+      <button data-mode="control" class="on" title="What each part of the model does">How it works</button>
+      <button data-mode="risk" title="What goes wrong without it">What goes wrong</button>
+      <button data-mode="value" title="What it is worth">What it's worth</button>
+    </div>
+
+    <button class="lens-btn" id="lensBtn" aria-expanded="false" aria-controls="lensMenu">Lenses <span>▾</span></button>
+  </header>
+
+  <div class="lens-menu" id="lensMenu" aria-label="Six lenses">
+    <div class="lm-head">Six lenses <span>one workflow</span></div>
+    <div class="lm-grid" id="lmGrid"></div>
+  </div>
+
+  <nav class="journey" id="journey" aria-label="Study journey"></nav>
+
+  <nav class="rail" id="rail" aria-label="Chapters"></nav>
+
+  <aside class="brief" id="brief" aria-live="polite">
+    <button class="brief-close" id="briefClose" aria-label="Close brief">×</button>
+    <div class="kicker" id="briefKicker">Why this exists</div>
+    <h2 id="briefTitle">The confidence gap</h2>
+    <p class="thesis" id="briefThesis"></p>
+    <div id="briefBody"></div>
+  </aside>
+
+  <button class="btn-icon" id="briefToggle" aria-label="Toggle brief">Brief</button>
+
+  <div class="bottom">
+
+    <section class="console" aria-label="Queue console">
+      <div class="console-head">
+        <span class="tag">Queue console</span>
+        <span class="live" id="status">Queue flowing</span>
+      </div>
+      <div class="console-body" id="threats"></div>
+
+      <label class="signoff" for="signoff">
+        <input type="checkbox" id="signoff" checked />
+        <span class="sw"></span>
+        <span class="zt-label" id="signoffLabel">Human sign-off</span>
+      </label>
+    </section>
+
+    <section class="log" aria-label="Event log">
+      <div class="log-head"><span>Event log</span><span class="count" id="logCount">0 events</span></div>
+      <div class="log-lines" id="logLines"></div>
+    </section>
+
+  </div>
+
+  <div class="hints" id="hints">
+    <span><b>Drag</b> orbit</span>
+    <span><b>Scroll</b> zoom</span>
+    <span><b>1–6</b> lenses</span>
+    <span><b>L</b> lens menu</span>
+    <span><b>H</b> hide ui</span>
+    <span class="build">v1.0</span>
+  </div>
+
+  <footer class="site-foot">
+    <p><span data-brand></span> — working brand name, trademark not yet filed. This project is not affiliated with, endorsed by, or connected to LifeScan Enterprises LLC or its OneTouch brand.</p>
+  </footer>
+
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/CopyShader.js"></script>
+<script src="vendor/LuminosityHighPassShader.js"></script>
+<script src="vendor/EffectComposer.js"></script>
+<script src="vendor/RenderPass.js"></script>
+<script src="vendor/ShaderPass.js"></script>
+<script src="vendor/UnrealBloomPass.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="content.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
