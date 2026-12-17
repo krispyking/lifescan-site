@@ -27,7 +27,11 @@
       proof: "The question is never \u201cis the model accurate?\u201d — it is \u201cis it accurate here?\u201d",
       cam: [4.2, 4.6, 11.4],
       target: [0, 0.6, 0],
-      hotspot: "volume"
+      hotspot: "volume",
+      sources: [
+        { label: "LifeScan AI (hub)", url: "https://app.notion.com/p/32728547eaa78166ac2efdce8086479f" },
+        { label: "Stage 0-8 Tracker: clinical imaging pilot", url: "https://app.notion.com/p/42128547eaa7811289f4c1b9f38984e8" }
+      ]
     },
     {
       id: "queue",
@@ -36,7 +40,7 @@
       label: "The queue",
       kicker: "The daily pressure",
       title: "Work arrives faster than people",
-      thesis: "A radiologist reads 40 to 120 studies a day in a first-in-first-out queue. The urgent one is not always first.",
+      thesis: "A radiologist reads tens of studies a day in a first-in-first-out queue. The urgent one is not always first.",
       body: [
         "Backlogs are not a staffing story alone — they are an ordering story. FIFO lists treat a routine follow-up and a suspected bleed as the same unit of work.",
         "Prioritisation changes the shape of the day without adding a single radiologist: the scans that matter surface earlier, and the routine reads stay fast and unremarkable.",
@@ -45,7 +49,11 @@
       proof: "Same queue. Same people. Different order — and the critical study is read while it still changes the outcome.",
       cam: [3.2, 3.1, 9.2],
       target: [0, 0.9, 0],
-      hotspot: "queue"
+      hotspot: "queue",
+      sources: [
+        { label: "LifeScan AI (hub)", url: "https://app.notion.com/p/32728547eaa78166ac2efdce8086479f" },
+        { label: "Project Phases", url: "https://app.notion.com/p/42228547eaa78107a474c644b2e6e557" }
+      ]
     },
     {
       id: "read",
@@ -63,7 +71,11 @@
       proof: "Override rate is the honest metric. A tool nobody overrides is either perfect or unused.",
       cam: [1.1, 2.2, 8.4],
       target: [0.55, 0.15, 0.6],
-      hotspot: "console"
+      hotspot: "console",
+      sources: [
+        { label: "LifeScan AI (hub)", url: "https://app.notion.com/p/32728547eaa78166ac2efdce8086479f" },
+        { label: "Stage 0-8 Tracker: clinical imaging pilot", url: "https://app.notion.com/p/42128547eaa7811289f4c1b9f38984e8" }
+      ]
     },
     {
       id: "evidence",
@@ -81,7 +93,11 @@
       proof: "Validation in the customer's environment is the product, not a phase before the product.",
       cam: [5.4, 3.4, 9.8],
       target: [0, 0.4, 0],
-      hotspot: "evidence"
+      hotspot: "evidence",
+      sources: [
+        { label: "Stage 0-8 Tracker: clinical imaging pilot", url: "https://app.notion.com/p/42128547eaa7811289f4c1b9f38984e8" },
+        { label: "Project Phases", url: "https://app.notion.com/p/42228547eaa78107a474c644b2e6e557" }
+      ]
     },
     {
       id: "economics",
@@ -99,7 +115,11 @@
       proof: "Pricing that only works if the customer gets faster is a different conversation in the room.",
       cam: [3.0, 5.0, 10.6],
       target: [0, 1.2, 0],
-      hotspot: "throughput"
+      hotspot: "throughput",
+      sources: [
+        { label: "LSC-091 Outcomes-Based Billing 1-Pager (draft)", url: "https://app.notion.com/p/3c228547eaa781d6b722ec920fa0213b" },
+        { label: "LifeScan AI (hub)", url: "https://app.notion.com/p/32728547eaa78166ac2efdce8086479f" }
+      ]
     },
     {
       id: "platform",
@@ -117,7 +137,11 @@
       proof: "A dataset of decisions appreciates. A licence depreciates.",
       cam: [4.6, 2.4, 10.2],
       target: [0, -0.4, 0],
-      hotspot: "datamoat"
+      hotspot: "datamoat",
+      sources: [
+        { label: "Brand & Trademark Strategy", url: "https://app.notion.com/p/43528547eaa781869703d1c906bfcf5a" },
+        { label: "LifeScan AI (hub)", url: "https://app.notion.com/p/32728547eaa78166ac2efdce8086479f" }
+      ]
     }
   ];
 
