@@ -110,6 +110,15 @@
   }
 
   // ------------------------------------------------------------ brief
+  function sourcesHtml(ch) {
+    if (!ch.sources || !ch.sources.length) return "";
+    return '<nav class="sources" aria-label="Sources"><span class="sources-label">Sources</span><ul>' +
+      ch.sources.map(function (s) {
+        return '<li><a href="' + s.url + '" target="_blank" rel="noopener">' + s.label + "</a></li>";
+      }).join("") +
+      "</ul></nav>";
+  }
+
   function paintBrief() {
     var ch = CHAPTERS[state.chapter];
     els.briefKicker.textContent = ch.kicker;
@@ -117,7 +126,8 @@
     els.briefThesis.textContent = ch.thesis;
     els.briefBody.innerHTML =
       ch.body.map(function (p) { return "<p>" + p + "</p>"; }).join("") +
-      '<div class="proof"><span>So what</span><p>' + ch.proof + "</p></div>";
+      '<div class="proof"><span>So what</span><p>' + ch.proof + "</p></div>" +
+      sourcesHtml(ch);
     els.brief.classList.add("open");
   }
 
