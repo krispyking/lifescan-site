@@ -424,6 +424,21 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 
 .proof p { margin: 0; color: #CFE2E5; font-size: 12.5px; }
 
+/* sources list under the proof block: quiet, same type family */
+.sources { margin-top: 14px; font-size: 10.5px; color: var(--dim); }
+.sources-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.sources ul { list-style: none; margin: 0; padding: 0; }
+.sources li { margin: 0 0 3px; line-height: 1.4; }
+.sources a { color: var(--muted); text-decoration: none; border-bottom: 1px dotted var(--line-2); }
+.sources a:hover { color: var(--teal); }
+
 /* ---------------------------------------------------------------- bottom */
 .bottom {
   position: absolute;
