@@ -36,7 +36,7 @@
       label: "The queue",
       kicker: "The daily pressure",
       title: "Work arrives faster than people",
-      thesis: "A radiologist reads 40 to 120 studies a day in a first-in-first-out queue. The urgent one is not always first.",
+      thesis: "A radiologist reads tens of studies a day in a first-in-first-out queue. The urgent one is not always first.",
       body: [
         "Backlogs are not a staffing story alone — they are an ordering story. FIFO lists treat a routine follow-up and a suspected bleed as the same unit of work.",
         "Prioritisation changes the shape of the day without adding a single radiologist: the scans that matter surface earlier, and the routine reads stay fast and unremarkable.",
@@ -58,7 +58,7 @@
       body: [
         "Assistive means assistive. Findings are surfaced with the evidence behind them and a confidence band, so a radiologist can accept, reject or ignore — with the override recorded.",
         "Every accept and every override is a labelled data point. The system's most valuable output is not a prediction; it is a documented human decision attached to a real case.",
-        "This is also the regulatory position: a workflow layer, not a diagnostic device."
+        "VERLIRA is designed as a workflow layer, not a diagnostic device."
       ],
       proof: "Override rate is the honest metric. A tool nobody overrides is either perfect or unused.",
       cam: [1.1, 2.2, 8.4],
@@ -72,13 +72,13 @@
       label: "The evidence",
       kicker: "Proving it",
       title: "Evidence that survives a committee",
-      thesis: "The deliverable is not a dashboard. It is a body of site-specific evidence a procurement committee and a regulator will both accept.",
+      thesis: "The deliverable is not a dashboard. It is a body of site-specific evidence a procurement committee can weigh — and a regulator can scrutinise.",
       body: [
         "Structured reporting, confidence intervals, failure modes and edge cases — measured on the hospital's own studies, before it signs anything.",
         "That package serves three audiences at once: the radiology department asking whether it can be trusted, the committee asking whether it is defensible, and the regulator asking how it is classified.",
         "It is also what makes the deployment repeatable: the second site starts from the first site's evidence, not from zero."
       ],
-      proof: "Validation in the customer's environment is the product, not a phase before the product.",
+      proof: "Evidence from the customer's own environment is part of the product, not a phase before it.",
       cam: [5.4, 3.4, 9.8],
       target: [0, 0.4, 0],
       hotspot: "evidence"
