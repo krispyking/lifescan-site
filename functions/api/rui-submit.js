@@ -152,7 +152,7 @@ async function createHubSpotNote(token, contactId, noteBody) {
 
 async function notifySlack(token, { full_name, job_title, organisation, email, answeredCount }) {
   const text = [
-    `📋 *LifeScan Discovery Interview — Rui submitted*`,
+    `📋 *VERLIRA Discovery Interview — Rui submitted*`,
     `*Name:* ${full_name || '—'} | *Title:* ${job_title || '—'}`,
     `*Organisation:* ${organisation || '—'} | *Email:* ${email}`,
     `*Questions answered:* ${answeredCount} / 18`,

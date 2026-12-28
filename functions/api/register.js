@@ -75,10 +75,10 @@ function sig() {
 function email1Html(firstname) {
   return emailWrap(`
     <p style="margin:0 0 18px">Hi ${firstname},</p>
-    <p style="margin:0 0 18px">Thanks for registering with VERLIRA — you're among the first radiologists and imaging leads in APAC to hear about what we're building.</p>
-    <p style="margin:0 0 18px">Here's the short version: VERLIRA is a vendor-neutral AI validation layer for radiology departments. We don't replace your diagnostic AI tools — we verify that they're actually performing in your environment, on your patient population, at your standards.</p>
-    <p style="margin:0 0 18px">Most hospitals deploying AI imaging tools have no independent way to know if they're working. We fix that.</p>
-    <p style="margin:0 0 0">Over the next week, I'll share a bit more about the problem we're solving and how we're thinking about the pilot programme. In the meantime — if you have questions or want to talk sooner, just reply to this email.</p>
+    <p style="margin:0 0 18px">Thanks for registering your interest in VERLIRA.</p>
+    <p style="margin:0 0 18px">Here's the short version: VERLIRA is a vendor-neutral, assistive AI workflow layer for radiology. It runs on top of your existing PACS, brings suspected urgent studies to the front of the queue, and leaves every decision to the radiologist.</p>
+    <p style="margin:0 0 18px">We are at an early stage and are opening conversations with a small number of Hong Kong radiology departments. If there is a fit, the next step is a short conversation about your workflow — not an unsolicited demo.</p>
+    <p style="margin:0 0 0">If you have questions, just reply to this email. I read every reply.</p>
     ${sig()}
   `);
 }
@@ -137,7 +137,7 @@ async function sendEmail1(resendKey, { firstname, email }) {
 }
 
 async function notifySlack(token, { full_name, job_title, organisation, country, email }) {
-  const text = `🔔 *New LifeScan Registration*\n*Name:* ${full_name}\n*Title:* ${job_title}\n*Organisation:* ${organisation}\n*Country:* ${country}\n*Email:* ${email}`;
+  const text = `🔔 *New VERLIRA Registration*\n*Name:* ${full_name}\n*Title:* ${job_title}\n*Organisation:* ${organisation}\n*Country:* ${country}\n*Email:* ${email}`;
   const resp = await fetch('https://slack.com/api/chat.postMessage', {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
@@ -183,7 +183,7 @@ export async function onRequestPost({ request, env }) {
     children: [
       { object: 'block', type: 'callout', callout: {
           icon: { type: 'emoji', emoji: '📋' }, color: 'blue_background',
-          rich_text: [{ type: 'text', text: { content: 'Early Access Registration — LifeScan AI' } }],
+          rich_text: [{ type: 'text', text: { content: 'Early Access Registration — VERLIRA' } }],
       }},
       tableBlock([
         ['Field',              'Value'],
